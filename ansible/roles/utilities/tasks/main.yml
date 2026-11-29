@@ -47,7 +47,7 @@
   ansible.builtin.command: rustup-init -y
 
 - name: Change npm install prefix
-  ansible.builtin.command: npm config set prefix {{ ansible_facts['env']['HOME'] }}/.local
+  ansible.builtin.command: npm config set prefix {{ home_dir }}/.local
 
 
 - name: Install zsh-patina

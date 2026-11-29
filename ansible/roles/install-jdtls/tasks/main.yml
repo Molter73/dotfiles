@@ -14,5 +14,5 @@
 - name: Symlink the jdtls executable
   ansible.builtin.file:
     src: "{{ jdtls_dir }}/bin/jdtls"
-    dest: "{{ xdg_bin }}/jdtls"
+    dest: "{{ xdg_bin_home }}/jdtls"
     state: link

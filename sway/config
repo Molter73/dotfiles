@@ -35,6 +35,8 @@ include ~/.config/sway/appearance.conf
 include ~/.config/sway/keybinds.conf
 include ~/.config/sway/workspaces.conf
 
+for_window [app_id="org.gnome.Calculator"] floating enable, move position cursor
+
 # Startup items
 exec $term
 exec swaync

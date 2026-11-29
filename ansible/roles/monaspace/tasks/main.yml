@@ -6,12 +6,12 @@
 
 - name: Ensure fonts directory exists
   ansible.builtin.file:
-    path: "{{ ansible_facts['env']['HOME'] }}/.local/share/fonts"
+    path: "{{ xdg_data_home }}/fonts"
     state: directory
     recurse: true
 
-- name: Install FiraCode Nerd Font
+- name: Install monaspace Nerd Font
   ansible.builtin.unarchive:
     src: /tmp/monaspace-webfont-nerdfonts-v1.400.zip
-    dest: "{{ ansible_facts['env']['HOME'] }}/.local/share/fonts"
+    dest: "{{ xdg_data_home }}/fonts"
     remote_src: true

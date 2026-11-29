@@ -6,7 +6,7 @@
 
 - name: Create icons directory
   ansible.builtin.file:
-    path: "{{ ansible_facts['env']['HOME'] }}/.icons"
+    path: "{{ home_dir }}/.icons"
     state: directory
     mode: '0755'
 

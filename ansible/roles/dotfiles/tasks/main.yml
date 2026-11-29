@@ -1,11 +1,11 @@
 - name: Ensure XDG_CONFIG_HOME directory exists
   ansible.builtin.file:
-    path: "{{ dotfiles_xdg_config }}"
+    path: "{{ xdg_config_home }}"
     state: directory
 
 - name: Ensure XDG_DATA_HOME directory exists
   ansible.builtin.file:
-    path: "{{ dotfiles_xdg_data }}"
+    path: "{{ xdg_data_home }}"
     recurse: true
     state: directory
 
@@ -15,76 +15,76 @@
 - name: Link starship configuration
   ansible.builtin.file:
     src: "{{ dotfiles_repo + '/starship.toml' }}"
-    dest: "{{ dotfiles_xdg_config + '/starship.toml' }}"
+    dest: "{{ xdg_config_home + '/starship.toml' }}"
     state: link
 
 - name: Link zsh-patina configuration
   ansible.builtin.file:
     src: "{{ dotfiles_repo + '/zsh-patina' }}"
-    dest: "{{ dotfiles_xdg_config + '/zsh-patina' }}"
+    dest: "{{ xdg_config_home + '/zsh-patina' }}"
     state: link
 
 - name: Link neovim configuration
   ansible.builtin.file:
     src: "{{ dotfiles_repo + '/nvim' }}"
-    dest: "{{ dotfiles_xdg_config + '/nvim' }}"
+    dest: "{{ xdg_config_home + '/nvim' }}"
     state: link
 
 - name: Ensure tmux configuration directory exists
   ansible.builtin.file:
-    path: "{{ dotfiles_xdg_config + '/tmux/plugins' }}"
+    path: "{{ xdg_config_home + '/tmux/plugins' }}"
     state: directory
 
 - name: Ensure tmux data directory exists
   ansible.builtin.file:
-    path: "{{ dotfiles_xdg_data + '/tmux' }}"
+    path: "{{ xdg_data_home + '/tmux' }}"
     state: directory
 
 - name: Clone TPM (TMUX Package Manager)
   ansible.builtin.git:
     repo: https://github.com/tmux-plugins/tpm
-    dest: "{{ dotfiles_xdg_config + '/tmux/plugins/tpm' }}"
+    dest: "{{ xdg_config_home + '/tmux/plugins/tpm' }}"
 
 - name: Link tmux configuration
   ansible.builtin.file:
     src: "{{ dotfiles_repo + '/tmux/tmux.conf' }}"
-    dest: "{{ dotfiles_xdg_config + '/tmux/tmux.conf' }}"
+    dest: "{{ xdg_config_home + '/tmux/tmux.conf' }}"
     state: link
 
 - name: Link wezterm configuration
   ansible.builtin.file:
     src: "{{ dotfiles_repo + '/wezterm' }}"
-    dest: "{{ dotfiles_xdg_config + '/wezterm' }}"
+    dest: "{{ xdg_config_home + '/wezterm' }}"
     state: link
 
 - name: Link gdb configuration
   ansible.builtin.file:
     src: "{{ dotfiles_repo + '/gdb' }}"
-    dest: "{{ dotfiles_xdg_config + '/gdb' }}"
+    dest: "{{ xdg_config_home + '/gdb' }}"
     state: link
 
 - name: Link sway configuration
   ansible.builtin.file:
     src: "{{ dotfiles_repo + '/sway' }}"
-    dest: "{{ dotfiles_xdg_config + '/sway' }}"
+    dest: "{{ xdg_config_home + '/sway' }}"
     state: link
 
 - name: Link swaync configuration
   ansible.builtin.file:
     src: "{{ dotfiles_repo + '/swaync' }}"
-    dest: "{{ dotfiles_xdg_config + '/swaync' }}"
+    dest: "{{ xdg_config_home + '/swaync' }}"
     state: link
 
 - name: Link rofi configuration
   ansible.builtin.file:
     src: "{{ dotfiles_repo + '/rofi' }}"
-    dest: "{{ dotfiles_xdg_config + '/rofi' }}"
+    dest: "{{ xdg_config_home + '/rofi' }}"
     state: link
 
 - name: Link waybar configuration
   ansible.builtin.file:
     src: "{{ dotfiles_repo + '/waybar' }}"
-    dest: "{{ dotfiles_xdg_config + '/waybar' }}"
+    dest: "{{ xdg_config_home + '/waybar' }}"
     state: link
 
 - name: Link cargo configuration
@@ -98,25 +98,25 @@
 
 - name: Remove opencode configuration
   ansible.builtin.file:
-    path: "{{ dotfiles_xdg_config + '/opencode' }}"
+    path: "{{ xdg_config_home + '/opencode' }}"
     state: absent
 
 - name: Link opencode configuration
   ansible.builtin.file:
     src: "{{ dotfiles_repo + '/opencode' }}"
-    dest: "{{ dotfiles_xdg_config + '/opencode' }}"
+    dest: "{{ xdg_config_home + '/opencode' }}"
     state: link
 
 - name: Link nono configuration
   ansible.builtin.file:
     src: "{{ dotfiles_repo + '/nono' }}"
-    dest: "{{ dotfiles_xdg_config + '/nono' }}"
+    dest: "{{ xdg_config_home + '/nono' }}"
     state: link
 
 - name: Link bat configuration
   ansible.builtin.file:
     src: "{{ dotfiles_repo }}/bat"
-    dest: "{{ dotfiles_xdg_config }}/bat"
+    dest: "{{ xdg_config_home }}/bat"
     state: link
 
 - name: Install private configuration

@@ -1,0 +1,24 @@
+- name: Install flatpak
+  become: true
+  ansible.builtin.dnf:
+    name:
+      - flatpak
+    state: latest
+
+- name: Add the flathub flatpak repository remote to the user installation
+  community.general.flatpak_remote:
+    name: flathub
+    state: present
+    flatpakrepo_url: https://dl.flathub.org/repo/flathub.flatpakrepo
+    method: user
+
+- name: Install the spotify flatpak
+  community.general.flatpak:
+    name: com.spotify.Client
+    state: latest
+
+- name: Make 'spotify' an executable command
+  ansible.builtin.file:
+    src: /var/lib/flatpak/exports/bin/com.spotify.Client
+    path: "{{ xdg_bin_home }}/spotify"
+    state: link

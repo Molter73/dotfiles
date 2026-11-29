@@ -8,7 +8,6 @@
       - python3-autopep8
       - python3-ansible-lint
       - hadolint
-      - shfmt
       - shellcheck
     state: latest
   tags:
@@ -61,11 +60,17 @@
   tags:
     - go
 
+- name: Install shfmt
+  ansible.builtin.command:
+    cmd: go install mvdan.cc/sh/v3/cmd/shfmt@latest
+    creates: "{{ lookup('env', 'GOPATH') }}/bin/shfmt }}"
+
 - name: Install neocmake
   ansible.builtin.shell:
     cmd: |
       source "$HOME/.cargo/env"
       cargo install neocmakelsp
+    creates: "{{ home_dir }}/.cargo/bin/neocmakelsp"
   tags:
     - cargo
 

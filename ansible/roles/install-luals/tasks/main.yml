@@ -14,5 +14,5 @@
 - name: Symlink the LuaLS executable
   ansible.builtin.file:
     src: "{{ luals_dir}}/bin/lua-language-server"
-    dest: "{{ xdg_bin }}/lua-language-server"
+    dest: "{{ xdg_bin_home }}/lua-language-server"
     state: link

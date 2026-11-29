@@ -6,7 +6,7 @@
 
 - name: Ensure fonts directory exists
   ansible.builtin.file:
-    path: "{{ ansible_facts['env']['HOME'] }}/.local/share/fonts"
+    path: "{{ xdg_data_home }}/fonts"
     state: directory
     recurse: true
 
