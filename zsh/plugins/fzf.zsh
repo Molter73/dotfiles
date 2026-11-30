@@ -78,7 +78,9 @@ _gwr() {
         fi
         session_name="${session_name/./-}"
 
-        tmux has-session -t "${session_name}" && tmux kill-session -t "${session_name}"
+        if tmux has-session -t "${session_name}" &>/dev/null ; then
+            tmux kill-session -t "${session_name}"
+        fi
     fi
 
     git worktree remove -f "${p}"
