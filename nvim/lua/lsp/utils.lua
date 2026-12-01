@@ -129,4 +129,8 @@ M.on_attach = function(_, bufnr)
     set_keymap({ 'n', 'v' }, '<Leader>fr', function() M.format({ async = true }) end, 'Format buffer', opts)
 end
 
+M.get_formatter_group = function()
+    return vim.api.nvim_create_augroup('LSPFormatters', { clear = false })
+end
+
 return M
